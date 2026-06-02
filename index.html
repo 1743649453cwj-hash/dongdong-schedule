@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>动动排课</title>
+  <meta name="theme-color" content="#58b8f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="动动排课">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/dongdong-icon.png.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/dongdong-icon.png.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="todayLabel"></div>
+        <h1>动动排课</h1>
+      </div>
+      <button class="icon-btn" id="todayBtn" title="回到今天" aria-label="回到今天">
+        <span>今</span>
+      </button>
+    </header>
+
+    <section class="next-panel" id="nextPanel"></section>
+    <section class="sync-panel" id="syncPanel"></section>
+
+    <nav class="view-tabs" aria-label="视图切换">
+      <button class="tab active" data-view="day">单日</button>
+      <button class="tab" data-view="week">周视图</button>
+      <button class="tab" data-view="edit">编辑</button>
+      <button class="tab" data-view="stats">统计</button>
+    </nav>
+
+    <main>
+      <section class="date-row" id="dateControls">
+        <button class="icon-btn" id="prevBtn" title="上一天/周" aria-label="上一天/周">‹</button>
+        <button class="date-pill" id="datePickerBtn"></button>
+        <input id="dateInput" type="date" hidden>
+        <button class="icon-btn" id="nextBtn" title="下一天/周" aria-label="下一天/周">›</button>
+      </section>
+
+      <section id="dayView" class="view active"></section>
+      <section id="weekView" class="view"></section>
+      <section id="editView" class="view"></section>
+      <section id="statsView" class="view"></section>
+    </main>
+  </div>
+
+  <dialog id="lessonDialog">
+    <form method="dialog" class="dialog-card" id="lessonForm">
+      <header>
+        <h2 id="dialogTitle">编辑课程</h2>
+        <button class="icon-btn" value="cancel" aria-label="关闭">×</button>
+      </header>
+      <label>
+        机构
+        <select id="lessonOrg"></select>
+      </label>
+      <label>
+        学生
+        <select id="lessonStudent"></select>
+      </label>
+      <div class="form-grid">
+        <label>
+          日期
+          <input id="lessonDate" type="date" required>
+        </label>
+        <label>
+          开始
+          <input id="lessonStart" type="time" step="600" required>
+        </label>
+      </div>
+      <div class="form-grid">
+        <label>
+          时长
+          <select id="lessonDuration">
+            <option value="30">30 分钟</option>
+            <option value="40">40 分钟</option>
+            <option value="50">50 分钟</option>
+            <option value="60" selected>60 分钟</option>
+            <option value="80">80 分钟</option>
+            <option value="90">90 分钟</option>
+            <option value="120">120 分钟</option>
+          </select>
+        </label>
+        <label>
+          课时费
+          <input id="lessonFee" type="number" min="0" step="1" placeholder="元">
+        </label>
+      </div>
+      <label>
+        备注
+        <input id="lessonNote" type="text" placeholder="临时加课、调课原因等">
+      </label>
+      <p class="hint">相同机构和学生的课时费会自动记住，之后添加会自动填好。</p>
+      <footer>
+        <button class="danger ghost" id="deleteLessonBtn" type="button">删除</button>
+        <span></span>
+        <button class="ghost" value="cancel">取消</button>
+        <button class="primary" id="saveLessonBtn" value="default">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="nameDialog">
+    <form method="dialog" class="dialog-card" id="nameForm">
+      <header>
+        <h2 id="nameDialogTitle">新建</h2>
+        <button class="icon-btn" value="cancel" aria-label="关闭">×</button>
+      </header>
+      <label>
+        名称
+        <input id="nameInput" type="text" required maxlength="20">
+      </label>
+      <footer>
+        <button class="ghost" value="cancel">取消</button>
+        <button class="primary" id="saveNameBtn" value="default">保存</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

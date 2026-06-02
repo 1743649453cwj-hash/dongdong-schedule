@@ -1,0 +1,19 @@
+{
+  "name": "动动排课",
+  "short_name": "动动排课",
+  "description": "给老师使用的清爽课程表和收入统计工具",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4fbff",
+  "theme_color": "#58b8f6",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/dongdong-icon.png.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
